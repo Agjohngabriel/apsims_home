@@ -1,13 +1,8 @@
 import HeroChatScene from '../components/HeroChatScene';
 import { HEADLINES } from '../data/content';
-import { trackWaitlistJoin } from '../analytics';
+import { trackOutboundClick } from '../analytics';
+import { WHATSAPP_URL, TELEGRAM_URL, TELEGRAM_WEB_URL, WEB_APP_URL } from '../data/links';
 import './Hero.css';
-
-function onWaitlist(e) {
-  e.preventDefault();
-  trackWaitlistJoin('hero');
-  alert("You're on the waitlist — we'll WhatsApp you when it's your turn.");
-}
 
 export default function Hero({ tweaks }) {
   const head = HEADLINES[tweaks.headline] || HEADLINES.ledger;
@@ -18,23 +13,58 @@ export default function Hero({ tweaks }) {
         <div className="hero-copy">
           <div className="eyebrow">
             <span className="pip" />
-            Built for Nigerian SMEs · Live in beta
+            Live now on WhatsApp &amp; Telegram · Built for Nigerian SMEs
           </div>
 
           <h1 className="hero-h1">{head.h1}</h1>
           <p className="hero-lede">{head.lede}</p>
 
-          <form id="waitlist" className="waitlist" onSubmit={onWaitlist}>
-            <input type="tel" placeholder="+234 800 000 0000" required />
-            <button type="submit">
-              Join waitlist <i className="ti ti-arrow-right" />
-            </button>
-          </form>
+          <div id="try" className="cta-row">
+            <a
+              className="cta-btn wa"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackOutboundClick('whatsapp', 'hero')}
+            >
+              <i className="ti ti-brand-whatsapp" /> Start on WhatsApp
+            </a>
+            <a
+              className="cta-btn tg"
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackOutboundClick('telegram', 'hero')}
+            >
+              <i className="ti ti-brand-telegram" /> Start on Telegram
+            </a>
+            <a
+              className="cta-btn ghost"
+              href={WEB_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackOutboundClick('web_app', 'hero')}
+            >
+              <i className="ti ti-browser" /> Open web app
+            </a>
+          </div>
+
+          <p className="cta-fallback">
+            No Telegram app?{' '}
+            <a
+              href={TELEGRAM_WEB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackOutboundClick('telegram_web', 'hero')}
+            >
+              Open the bot in your browser →
+            </a>
+          </p>
 
           <div className="waitlist-meta">
-            <span className="stat">2,400+ on waitlist</span>
+            <span className="stat">Free to start</span>
             <span className="dot-sep" />
-            <span>Free to start · ₦1,500/mo Basic</span>
+            <span>₦1,500/mo Basic · no app to install</span>
             <span className="dot-sep" />
             <a href="#pricing" style={{ color: 'var(--ap-green)', fontWeight: 600 }}>Full pricing →</a>
           </div>

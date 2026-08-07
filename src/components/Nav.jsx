@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { trackOutboundClick } from '../analytics';
+import { WHATSAPP_URL } from '../data/links';
 import './Nav.css';
 import apsimsLogo from '../assets/apsims-logo.svg';
 
@@ -8,7 +10,7 @@ export default function Nav({ scrolled }) {
   return (
     <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="shell nav-inner">
-        <a href="#" className="brand">
+        <a href="/" className="brand">
           <img src={apsimsLogo} alt="APSIMS" className="brand-logo" />
         </a>
 
@@ -21,9 +23,15 @@ export default function Nav({ scrolled }) {
         </div>
 
         <div className="nav-right">
-          <a href="#waitlist" className="nav-cta">
+          <a
+            href={WHATSAPP_URL}
+            className="nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackOutboundClick('whatsapp', 'nav')}
+          >
             <i className="ti ti-brand-whatsapp" />
-            Join waitlist
+            Start free
           </a>
           <button
             className="hamburger"

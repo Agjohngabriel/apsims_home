@@ -1,0 +1,7 @@
+name = "apsims-forms"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+TO_EMAIL = "agjohngabriel@gmail.com"
+FROM_EMAIL = "forms@apsims.nacoderiel.com"

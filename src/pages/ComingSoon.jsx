@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { WHATSAPP_URL, TELEGRAM_URL } from '../data/links';
 import SEO from '../components/SEO';
 import './ComingSoon.css';
 import apsimsLogo from '../assets/apsims-logo.svg';
@@ -41,11 +42,11 @@ export default function ComingSoon() {
         </p>
 
         <div className="cs-channels">
-          <a href="https://wa.me/2348000000000" className="cs-channel-btn wa">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="cs-channel-btn wa">
             <i className="ti ti-brand-whatsapp" />
             Start on WhatsApp
           </a>
-          <a href="https://t.me/apsims_bot" className="cs-channel-btn tg">
+          <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="cs-channel-btn tg">
             <i className="ti ti-brand-telegram" />
             Start on Telegram
           </a>

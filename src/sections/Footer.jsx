@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { trackOutboundClick } from '../analytics';
+import { WHATSAPP_URL, TELEGRAM_URL, WEB_APP_URL } from '../data/links';
 import './Footer.css';
 import apsimsLogo from '../assets/apsims-logo.svg';
 
@@ -30,8 +32,9 @@ export default function Footer() {
           <div>
             <h5>Company</h5>
             <ul>
+              <li><Link to="/about">About &amp; team</Link></li>
               <li><Link to="/investors">For investors</Link></li>
-              <li><a href="#">Privacy policy</a></li>
+              <li><Link to="/privacy">Privacy policy</Link></li>
               <li><Link to="/contact">Contact us</Link></li>
             </ul>
           </div>
@@ -39,11 +42,21 @@ export default function Footer() {
           <div>
             <h5>Get APSIMS</h5>
             <ul>
-              <li><a href="#"><i className="ti ti-brand-whatsapp" /> WhatsApp</a></li>
-              <li><a href="#"><i className="ti ti-brand-telegram" /> Telegram</a></li>
-              <li><Link to="/apps"><i className="ti ti-device-mobile" /> iOS app</Link></li>
-              <li><Link to="/apps"><i className="ti ti-brand-android" /> Android app</Link></li>
-              <li><Link to="/apps"><i className="ti ti-device-desktop" /> Desktop app</Link></li>
+              <li>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('whatsapp', 'footer')}>
+                  <i className="ti ti-brand-whatsapp" /> WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('telegram', 'footer')}>
+                  <i className="ti ti-brand-telegram" /> Telegram
+                </a>
+              </li>
+              <li>
+                <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('web_app', 'footer')}>
+                  <i className="ti ti-browser" /> Web app
+                </a>
+              </li>
             </ul>
           </div>
         </div>

@@ -48,8 +48,8 @@
   position: relative;
   z-index: 1;
 }
-.final-cta .waitlist {
-  margin: 0 auto;
+.final-cta-row {
+  justify-content: center;
   position: relative;
   z-index: 1;
 }

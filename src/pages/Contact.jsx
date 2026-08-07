@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackContactSubmit, trackOutboundClick } from '../analytics';
+import { submitContact } from '../api';
+import { WHATSAPP_URL, TELEGRAM_URL, TELEGRAM_HANDLE, SUPPORT_EMAIL } from '../data/links';
 import SEO from '../components/SEO';
 import './Contact.css';
 import apsimsLogo from '../assets/apsims-logo.svg';
@@ -21,10 +23,11 @@ export default function Contact() {
     setForm(f => ({ ...f, [field]: value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    trackContactSubmit(form.topic);
-    setSent(true);
+    const ok = await submitContact(form);
+    if (ok) { trackContactSubmit(form.topic); setSent(true); }
+    else alert('Something went wrong — please try again or email us directly.');
   }
 
   return (
@@ -53,25 +56,25 @@ export default function Contact() {
           </p>
 
           <div className="ct-channels">
-            <a href="https://wa.me/2348000000000" className="ct-channel" onClick={() => trackOutboundClick('whatsapp', 'contact_page')}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ct-channel" onClick={() => trackOutboundClick('whatsapp', 'contact_page')}>
               <span className="ct-ch-icon wa"><i className="ti ti-brand-whatsapp" /></span>
               <div>
                 <div className="ct-ch-title">WhatsApp</div>
                 <div className="ct-ch-sub">Fastest response · usually &lt; 1 hr</div>
               </div>
             </a>
-            <a href="https://t.me/apsims_support" className="ct-channel" onClick={() => trackOutboundClick('telegram', 'contact_page')}>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="ct-channel" onClick={() => trackOutboundClick('telegram', 'contact_page')}>
               <span className="ct-ch-icon tg"><i className="ti ti-brand-telegram" /></span>
               <div>
                 <div className="ct-ch-title">Telegram</div>
-                <div className="ct-ch-sub">@apsims_support</div>
+                <div className="ct-ch-sub">{TELEGRAM_HANDLE}</div>
               </div>
             </a>
-            <a href="mailto:apsims@nacoderiel.com" className="ct-channel" onClick={() => trackOutboundClick('email', 'contact_page')}>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="ct-channel" onClick={() => trackOutboundClick('email', 'contact_page')}>
               <span className="ct-ch-icon em"><i className="ti ti-mail" /></span>
               <div>
                 <div className="ct-ch-title">Email</div>
-                <div className="ct-ch-sub">apsims@nacoderiel.com</div>
+                <div className="ct-ch-sub">{SUPPORT_EMAIL}</div>
               </div>
             </a>
           </div>

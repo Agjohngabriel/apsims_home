@@ -8,6 +8,8 @@ import App from './App.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Investors from './pages/Investors.jsx'
 import Contact from './pages/Contact.jsx'
+import About from './pages/About.jsx'
+import Privacy from './pages/Privacy.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -38,6 +40,8 @@ createRoot(document.getElementById('root')).render(
           <Route path="/apps" element={<ComingSoon />} />
           <Route path="/investors" element={<Investors />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
         </Routes>
       </BrowserRouter>
     </HelmetProvider>
