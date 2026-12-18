@@ -64,7 +64,7 @@ export default function Hero({ tweaks }) {
           <div className="waitlist-meta">
             <span className="stat">Free to start</span>
             <span className="dot-sep" />
-            <span>₦1,500/mo Basic · no app to install</span>
+            <span>Free for one shop · no app to install</span>
             <span className="dot-sep" />
             <a href="#pricing" style={{ color: 'var(--ap-green)', fontWeight: 600 }}>Full pricing →</a>
           </div>

@@ -27,7 +27,7 @@ export default function InvestorSection({ showBar }) {
               { big: '40M+',  label: 'Nigerian SMEs — 80% manage inventory on paper' },
               { big: '95%',   label: "of Nigeria's internet users on WhatsApp daily" },
               { big: '₦200B', label: 'Annual informal retail revenue in Nigeria' },
-              { big: '$0',    label: 'Cost per user-initiated message — the core product loop is free' },
+              { big: '₦0',    label: 'What a single shop pays to keep its books in the web app' },
             ].map((s, i) => (
               <div key={i} className="invest-stat">
                 <div className="invest-big">{s.big}</div>
