@@ -7,14 +7,14 @@ export default function RoadmapSection() {
       <div className="shell">
         <div className="section-head">
           <div>
-            <div className="section-label">Available now</div>
+            <div className="section-label">Where you can use it</div>
             <h2 className="section-title">
               Use APSIMS wherever <em>you</em> work.
             </h2>
           </div>
           <p className="section-sub">
-            Pick the channel that fits your workflow. WhatsApp, Telegram, web portal, and mobile
-            — all live today, all running the same engine and the same data behind the scenes.
+            Pick the channel that fits your workflow. WhatsApp, Telegram and the web portal are live
+            today and share the same data. The mobile app is on the way.
           </p>
         </div>
 

@@ -116,16 +116,11 @@ export const CHANNELS = [
   },
   {
     icon: 'ti-device-mobile',
-    title: 'Mobile & desktop apps',
-    body: 'Native iOS, Android, and desktop apps for a richer view — charts, multi-location, team management. Available for download alongside your chat channel.',
-    tag: 'Available now',
+    title: 'Mobile app',
+    body: 'An Android and iPhone app for a richer view: charts, multi-location and team management. We are still building it; join the list on the apps page to hear when it is ready.',
+    tag: 'Coming soon',
     color: 'green',
   },
-];
-
-export const TESTI_SMALL = [
-  { q: 'Before APSIMS my notebook was always missing pages. Now I just type and it remembers everything.', name: 'Chinwe O.', role: 'Provision store · Aba',    color: 'a' },
-  { q: 'The PDF report saved my loan application. My bank accepted it the same day.',                      name: 'Tunde I.',  role: 'Fashion vendor · Lagos', color: 'b' },
 ];
 
 export const FAQS = [
@@ -133,7 +128,7 @@ export const FAQS = [
   { q: 'How does APSIMS understand my messages?',    a: 'APSIMS is built to understand inventory and sales language — naira amounts, local units (bags, crates, tins), Nigerian business vocabulary. It echoes back what it understood so you can correct mistakes immediately.' },
   { q: 'What if I lose my phone?',                   a: 'Your data is safe. Everything lives in APSIMS\'s encrypted database, keyed to your phone number — not on your phone. Get a new SIM with the same number, reinstall WhatsApp, and message the bot. You\'re back in seconds.' },
   { q: 'Is this allowed under WhatsApp\'s rules?',   a: 'Yes. Meta\'s January 2026 policy bans general-purpose chatbots, but task-specific business tools — like inventory management — are explicitly compliant. APSIMS routes through an approved WhatsApp Business Solution Provider.' },
-  { q: 'How much does it cost?',                     a: 'Free to start — up to 50 entries per month. Basic at ₦1,500/month gets unlimited entries and monthly PDF reports. Pro at ₦3,500/month adds credit tracking, smart insights, and the web portal. See full pricing →' },
+  { q: 'How much does it cost?',                     a: 'The web app is free for one shop, with no limit on what you record. Chat gives you 5 free entries every day; after that you can buy a bundle from ₦500 or a ₦500 day pass. Business, for several branches or staff, is ₦15,000 a month or ₦150,000 a year.' },
   { q: 'Can I switch between WhatsApp and Telegram?', a: 'Each APSIMS account lives on one channel — your data is tied to the account you opened, not to both at once. If you need to move to a different channel, contact us and we\'ll migrate your data. Most traders pick one and stick with it.' },
 ];
 

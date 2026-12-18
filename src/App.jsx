@@ -12,7 +12,7 @@ import ReportSection from './sections/ReportSection';
 import CompareSection from './sections/CompareSection';
 import SecuritySection from './sections/SecuritySection';
 import RoadmapSection from './sections/RoadmapSection';
-import TestimonialSection from './sections/TestimonialSection';
+import PricingSection from './sections/PricingSection';
 import FaqSection from './sections/FaqSection';
 import FinalCta from './sections/FinalCta';
 import Footer from './sections/Footer';
@@ -55,7 +55,7 @@ export default function App() {
       <CompareSection />
       <SecuritySection />
       <RoadmapSection />
-      <TestimonialSection />
+      <PricingSection />
       <FaqSection />
       <FinalCta />
       <Footer />

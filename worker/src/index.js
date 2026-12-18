@@ -9,6 +9,20 @@ function corsHeaders(origin) {
   };
 }
 
+function esc(value) {
+  return String(value ?? '')
+    .slice(0, 5000)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function oneLine(value) {
+  return String(value ?? '').replace(/[\r\n]+/g, ' ').slice(0, 120);
+}
+
 async function sendEmail(resendKey, { from, to, subject, html }) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -52,11 +66,11 @@ export default {
         await sendEmail(env.RESEND_API_KEY, {
           from: env.FROM_EMAIL,
           to: env.TO_EMAIL,
-          subject: `New waitlist signup — ${phone}`,
+          subject: `New waitlist signup — ${oneLine(phone)}`,
           html: `
             <h2>New Waitlist Signup</h2>
-            <p><strong>Phone:</strong> ${phone}</p>
-            <p><strong>Source:</strong> ${source || 'unknown'}</p>
+            <p><strong>Phone:</strong> ${esc(phone)}</p>
+            <p><strong>Source:</strong> ${esc(source || 'unknown')}</p>
             <p><strong>Time:</strong> ${new Date().toISOString()}</p>
           `,
         });
@@ -70,14 +84,14 @@ export default {
         await sendEmail(env.RESEND_API_KEY, {
           from: env.FROM_EMAIL,
           to: env.TO_EMAIL,
-          subject: `Contact form — ${topic} — ${name}`,
+          subject: `Contact form — ${oneLine(topic)} — ${oneLine(name)}`,
           html: `
             <h2>New Contact Message</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Topic:</strong> ${topic}</p>
+            <p><strong>Name:</strong> ${esc(name)}</p>
+            <p><strong>Email:</strong> ${esc(email)}</p>
+            <p><strong>Topic:</strong> ${esc(topic)}</p>
             <p><strong>Message:</strong></p>
-            <p>${message.replace(/\n/g, '<br>')}</p>
+            <p>${esc(message).replace(/\n/g, '<br>')}</p>
             <p><strong>Time:</strong> ${new Date().toISOString()}</p>
           `,
         });

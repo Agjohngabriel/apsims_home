@@ -8,7 +8,7 @@ const STATS = [
   { big: '40M+',  label: 'Nigerian SMEs, 80% still manage inventory on paper' },
   { big: '95%',   label: "of Nigeria's internet users open WhatsApp daily" },
   { big: '₦200B', label: 'Annual informal retail revenue in Nigeria' },
-  { big: '$0',    label: 'Cost per user-initiated message — the core product loop is free' },
+  { big: '₦0',    label: 'What a single shop pays to keep its books in the web app' },
 ];
 
 const REASONS = [
@@ -25,7 +25,7 @@ const REASONS = [
   {
     icon: 'ti-chart-line',
     title: 'Clear path to monetisation',
-    body: 'Freemium → Basic (₦1,500/mo) → Pro (₦3,500/mo). Expansion revenue through credit tracking, multi-location, and future microfinance partnerships. Low churn expected — switching cost is losing your entire sales history.',
+    body: 'Records are free for one shop. Chat is metered: free entries every day, then prepaid bundles. Multi-branch shops pay ₦15,000 a month for the Business plan. Next comes revenue from debts collected, payments and lending referrals built on the trader\'s own records.',
   },
   {
     icon: 'ti-world',
